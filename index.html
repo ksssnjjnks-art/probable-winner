@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KESAFIN Кликер</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .header {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .title {
+            font-size: 3.5em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #ffd700, #ffed4e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+        }
+
+        .description {
+            font-size: 1.2em;
+            color: #b8b8b8;
+            max-width: 500px;
+            margin: 0 auto;
+            line-height: 1.5;
+        }
+
+        .stats-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .level-counter {
+            font-size: 1.8em;
+            font-weight: bold;
+            background: linear-gradient(45deg, #ff6b6b, #ffa500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            padding: 8px 20px;
+            border: 2px solid rgba(255, 107, 107, 0.3);
+            border-radius: 10px;
+        }
+
+        .coin-counter {
+            font-size: 2.2em;
+            font-weight: bold;
+            background: linear-gradient(45deg, #00ff88, #00ccff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            padding: 10px 30px;
+            border: 2px solid rgba(0, 255, 136, 0.3);
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.2);
+        }
+
+        .level-progress {
+            width: 400px;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 10px 0;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .level-progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #00ff88, #00ccff);
+            border-radius: 10px;
+            transition: width 0.3s ease;
+            width: 0%;
+        }
+
+        .level-info {
+            font-size: 1.1em;
+            color: #b8b8b8;
+            margin-top: 5px;
+        }
+
+        .bank-card {
+            width: 300px;
+            height: 180px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 30px 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+            border: 3px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .bank-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .bank-card:active {
+            transform: scale(0.95);
+        }
+
+        .card-chip {
+            width: 50px;
+            height: 40px;
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            border-radius: 8px;
+            position: absolute;
+            top: 20px;
+            left: 20px;
+        }
+
+        .card-text {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: white;
+            text-align: center;
+        }
+
+
+.click-effect {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0) 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: clickAnimation 0.5s ease-out;
+        }
+
+        .level-up {
+            animation: levelUpAnimation 1s ease-out;
+        }
+
+        @keyframes clickAnimation {
+            0% {
+                transform: scale(0);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(3);
+                opacity: 0;
+            }
+        }
+
+        @keyframes levelUpAnimation {
+            0% {
+                transform: scale(1);
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            }
+            50% {
+                transform: scale(1.1);
+                background: linear-gradient(135deg, #00ff88 0%, #00ccff 100%);
+            }
+            100% {
+                transform: scale(1);
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="title">KESAFIN</div>
+        <div class="description">кликай и зарабатывай монеты на kasafin</div>
+    </div>
+
+    <div class="stats-container">
+        <div class="level-counter" id="levelCounter">Уровень: 1</div>
+        <div class="coin-counter" id="coinCounter">0 монет</div>
+        
+        <div class="level-progress">
+            <div class="level-progress-bar" id="levelProgressBar"></div>
+        </div>
+        <div class="level-info" id="levelInfo">0/10 монет до следующего уровня</div>
+    </div>
+
+    <div class="bank-card" id="bankCard">
+        <div class="card-chip"></div>
+        <div class="card-text">Кликай для заработка!</div>
+    </div>
+
+    <script>
+        let coins = 0;
+        let level = 1;
+        let coinsForNextLevel = 10;
+        
+        const coinCounter = document.getElementById('coinCounter');
+        const levelCounter = document.getElementById('levelCounter');
+        const levelProgressBar = document.getElementById('levelProgressBar');
+        const levelInfo = document.getElementById('levelInfo');
+        const bankCard = document.getElementById('bankCard');
+
+        function updateCounter() {
+            coinCounter.textContent = coins + ' монет';
+            levelCounter.textContent = 'Уровень: ' + level;
+            
+            // Обновляем прогресс-бар
+            const progress = (coins / coinsForNextLevel) * 100;
+            levelProgressBar.style.width = Math.min(progress, 100) + '%';
+            
+            // Обновляем информацию о прогрессе
+            const coinsNeeded = coinsForNextLevel - coins;
+            levelInfo.textContent = coinsNeeded > 0 ? 
+                coinsNeeded + ' монет до следующего уровня' : 
+                'Максимальный уровень!';
+        }
+
+        function checkLevelUp() {
+            if (coins >= coinsForNextLevel) {
+                level++;
+                coinsForNextLevel = Math.floor(coinsForNextLevel * 1.5); // Увеличиваем требование для след. уровня
+                
+                // Анимация повышения уровня
+                bankCard.classList.add('level-up');
+                setTimeout(() => {
+                    bankCard.classList.remove('level-up');
+                }, 1000);
+                
+                return true;
+            }
+            return false;
+        }
+
+        function createClickEffect(x, y) {
+            const effect = document.createElement('div');
+            effect.className = 'click-effect';
+            effect.style.left = (x - 25) + 'px';
+            effect.style.top = (y - 25) + 'px';
+            bankCard.appendChild(effect);
+            
+            setTimeout(() => {
+                effect.remove();
+            }, 500);
+        }
+
+
+bankCard.addEventListener('click', function(event) {
+            // Добавляем монеты
+            coins += 1;
+            
+            // Проверяем повышение уровня
+            const leveledUp = checkLevelUp();
+            
+            // Обновляем интерфейс
+            updateCounter();
+            
+            // Создаем эффект клика
+            const rect = bankCard.getBoundingClientRect();
+            const x = event.clientX - rect.left;
+            const y = event.clientY - rect.top;
+            createClickEffect(x, y);
+            
+            // Анимация карты
+            bankCard.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                bankCard.style.transform = 'scale(1)';
+            }, 100);
+        });
+
+        // Инициализация
+        updateCounter();
+    </script>
+</body>
+</html>
